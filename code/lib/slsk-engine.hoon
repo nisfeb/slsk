@@ -125,8 +125,7 @@
     '-'
   =/  clean=tape  ?:(=(~ raw) "file" raw)
   =/  trimmed=tape  (scag 80 clean)
-  =/  tag=@ta  (fall (slaw %ta (crip trimmed)) %file)
-  tag
+  (fall (slaw %ta (crip (weld "~." trimmed))) %file)
 ::  +dns-answer: extract first IPv4 A record from a DoH JSON response body
 ::
 ++  dns-answer

@@ -76,5 +76,7 @@
     (expect-eq !>(`[4 'DATA']) !>((~(get by files.st) ['bob' 'dir\\song.mp3'])))
     (expect-eq !>(`[4 %done '']) !>((~(get by downs.st) ['bob' 'dir\\song.mp3'])))
     (expect-eq !>(&) !>((lien efs |=(ef=effect =(ef [%save-download 'bob' 'dir\\song.mp3' [4 'DATA']])))))
+    (expect-eq !>(%'suite1.flac') !>((grub-name:eng 'Music\\Bach\\Suite1.flac')))
+    (expect-eq !>(%'my-song--01-.mp3') !>((grub-name:eng 'Dir\\My Song (01).mp3')))
   ==
 --
