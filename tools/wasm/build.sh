@@ -1,11 +1,13 @@
 #!/bin/bash
-#  build.sh: compile inflate.c to wasm and write it into the desk as
-#  desk/lib/inflate-wasm.hoon
+#  build.sh: compile inflate.c to wasm and write it into the grubbery desk as
+#  code/lib/slsk-inflate-wasm.hoon
+set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
-"$here/../zig-dl/zig-x86_64-linux-0.15.2/zig" cc -target wasm32-freestanding -mcpu=mvp -O2 \
+ZIG=${ZIG:-$(command -v zig || echo "$HOME/software/zig-0.15.2/zig")}
+"$ZIG" cc -target wasm32-freestanding -mcpu=mvp -O2 \
   -nostdlib -fno-builtin -Wl,--no-entry -Wl,--export=__heap_base -Wl,--strip-all \
-  -o "$here/inflate.wasm" "$here/inflate.c" || exit 1
-python3 -I - "$here/inflate.wasm" "$here/../../desk/lib/inflate-wasm.hoon" <<'PY'
+  -o "$here/inflate.wasm" "$here/inflate.c"
+python3 -I - "$here/inflate.wasm" "$here/../../code/lib/slsk-inflate-wasm.hoon" <<'PY'
 import sys
 b = open(sys.argv[1], 'rb').read()
 h = '%x' % int.from_bytes(b, 'little')
