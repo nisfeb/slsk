@@ -1,0 +1,8 @@
+{
+  "title": "slsk",
+  "info": "Soulseek client over %mach",
+  "color": "#1F6F5C",
+  "image": "/grubbery/tiles/icon/slsk",
+  "href": "/apps/slsk",
+  "kind": "app"
+}
