@@ -98,16 +98,20 @@
 ++  safe-name
   |=  name=@t
   ^-  @t
-  %-  crip
-  %+  turn  (trip name)
-  |=  c=@tD
-  ?:  ?|  &((gte c 'a') (lte c 'z'))
-          &((gte c 'A') (lte c 'Z'))
-          &((gte c '0') (lte c '9'))
-          =(c '.')  =(c '-')  =(c '_')  =(c ' ')
-      ==
-    c
-  '_'
+  =/  raw=tape
+    %+  turn  (trip name)
+    |=  c=@tD
+    ?:  ?|  &((gte c 'a') (lte c 'z'))
+            &((gte c 'A') (lte c 'Z'))
+            &((gte c '0') (lte c '9'))
+            =(c '.')  =(c '-')  =(c '_')  =(c ' ')
+        ==
+      c
+    '_'
+  |-  ^-  @t
+  ?~  raw  'download'
+  ?:  =(i.raw '.')  $(raw t.raw)
+  (crip raw)
 ::  +grub-name: valid @ta name for mirroring downloads/shares in the ball
 ::
 ++  grub-name
@@ -123,7 +127,11 @@
         ==
       c
     '-'
-  =/  clean=tape  ?:(=(~ raw) "file" raw)
+  =/  clean=tape
+    |-  ^-  tape
+    ?~  raw  "file"
+    ?:  =(i.raw '.')  $(raw t.raw)
+    raw
   =/  trimmed=tape  (scag 80 clean)
   (fall (slaw %ta (crip (weld "~." trimmed))) %file)
 ::  +dns-answer: extract first IPv4 A record from a DoH JSON response body
@@ -394,6 +402,7 @@
     ?-    -.cmd
         %login
       ?>  =(%off status.st)
+      ?>  &((gth port.cmd 0) (lte port.cmd 65.535))
       =.  st
         %=  st
           me     user.cmd
@@ -407,6 +416,7 @@
     ::
         %login-host
       ?>  =(%off status.st)
+      ?>  &((gth port.cmd 0) (lte port.cmd 65.535))
       =/  ip  (slaw %if (cat 3 '.' host.cmd))
       ?^  ip
         $(cmd [%login user.cmd pass.cmd `@if`u.ip port.cmd])
@@ -647,7 +657,7 @@
       =/  query=@t  i.all
       =.  wishes.st  (snoc t.all query)
       =.  searches.st
-        %-  ~(gas by *_searches.st)
+        %-  ~(gas by *(map @ud [query=@t wish=? hits=(list result)]))
         %+  skip  ~(tap by searches.st)
         |=  [k=@ud v=[query=@t wish=? hits=(list result)]]
         &(wish.v =(query query.v) =(~ hits.v))

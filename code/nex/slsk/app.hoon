@@ -203,7 +203,7 @@
         ::
             [%'POST' [%apps %slsk %share ~]]
           =/  name=(unit @t)  (~(get by args) 'name')
-          ?:  |(?=(~ name) ?=(~ body.request.req))
+          ?:  |(?=(~ name) =('' u.name) ?=(~ body.request.req))
             (send-text eyre-id 400 'Missing name or body')
           (ask-engine eyre-id [%share u.name u.body.request.req])
         ::
